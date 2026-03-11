@@ -1,0 +1,10 @@
+# Copy to databricks-offline.yml in your app project root and fill in values.
+# Schema and local-package are required.
+
+catalog: workspace
+schema: my_schema
+libraries-path: libraries
+local-package: my_app
+requirements-path: requirements.txt
+python-version: cp311
+# restore-cmd: "uv export --no-hashes -o requirements.txt"

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "databricks-app-offline-deploy"
+version = "0.1.0"
+description = "Deploy Databricks Apps to locked-down workspaces using wheels from a Unity Catalog volume"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+databricks-offline-deploy = "databricks_offline_deploy.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/databricks_offline_deploy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
